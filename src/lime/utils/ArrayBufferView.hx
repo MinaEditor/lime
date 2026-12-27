@@ -465,8 +465,8 @@ abstract TypedArrayType(Int) from Int to Int
 		#end
 	}
 
-	// The getUint functions return UInt, as Null<UInt> is boxed on some targets. Flash keeps Null<UInt>:
-	// Haxe refuses to compare an Int with a UInt there, so x != array[i] would not compile.
+	// Flash/Air require null<> wrapped UInt to work.
+	// For other targets we try to avoid the Null<> wrap as it adds overhead.
 	#if !no_typedarray_inline
 	#if (haxe_ver >= 4.0) extern #else @:extern #end
 	inline
