@@ -465,11 +465,13 @@ abstract TypedArrayType(Int) from Int to Int
 		#end
 	}
 
+	// The getUint functions return UInt, as Null<UInt> is boxed on some targets. Flash keeps Null<UInt>:
+	// Haxe refuses to compare an Int with a UInt there, so x != array[i] would not compile.
 	#if !no_typedarray_inline
 	#if (haxe_ver >= 4.0) extern #else @:extern #end
 	inline
 	#end
-	public static function getUint8(buffer:ArrayBuffer, byteOffset:Int):UInt
+	public static function getUint8(buffer:ArrayBuffer, byteOffset:Int):#if flash Null<UInt> #else UInt #end
 	{
 		#if cpp
 		return untyped __global__.__hxcpp_memory_get_byte(buffer.getData(), byteOffset) & 0xFF;
@@ -575,7 +577,7 @@ abstract TypedArrayType(Int) from Int to Int
 	#if (haxe_ver >= 4.0) extern #else @:extern #end
 	inline
 	#end
-	public static function getUint16(buffer:ArrayBuffer, byteOffset:Int):UInt
+	public static function getUint16(buffer:ArrayBuffer, byteOffset:Int):#if flash Null<UInt> #else UInt #end
 	{
 		#if cpp
 		untyped return __global__.__hxcpp_memory_get_ui16(buffer.getData(), byteOffset) & 0xFFFF;
@@ -591,7 +593,7 @@ abstract TypedArrayType(Int) from Int to Int
 	#if (haxe_ver >= 4.0) extern #else @:extern #end
 	inline
 	#end
-	public static function getUint16_BE(buffer:ArrayBuffer, byteOffset:Int):UInt
+	public static function getUint16_BE(buffer:ArrayBuffer, byteOffset:Int):#if flash Null<UInt> #else UInt #end
 	{
 		#if cpp
 		var bufferData = buffer.getData();
@@ -723,7 +725,7 @@ abstract TypedArrayType(Int) from Int to Int
 	#if (haxe_ver >= 4.0) extern #else @:extern #end
 	inline
 	#end
-	public static function getUint32(buffer:ArrayBuffer, byteOffset:Int):UInt
+	public static function getUint32(buffer:ArrayBuffer, byteOffset:Int):#if flash Null<UInt> #else UInt #end
 	{
 		#if cpp
 		untyped return __global__.__hxcpp_memory_get_ui32(buffer.getData(), byteOffset);
@@ -740,7 +742,7 @@ abstract TypedArrayType(Int) from Int to Int
 	#if (haxe_ver >= 4.0) extern #else @:extern #end
 	inline
 	#end
-	public static function getUint32_BE(buffer:ArrayBuffer, byteOffset:Int):UInt
+	public static function getUint32_BE(buffer:ArrayBuffer, byteOffset:Int):#if flash Null<UInt> #else UInt #end
 	{
 		#if cpp
 		var bufferData = buffer.getData();
