@@ -1,7 +1,7 @@
 Changelog
 =========
 
-8.4.0 (12/25/2026)
+8.4.0 (12/26/2026)
 ------------------
 
 Highlights:
@@ -16,7 +16,7 @@ Highlights:
 - Device and system: `Geolocation` on Android, iOS, macOS and HTML5, and `SecureStorage`, values the system encrypts in its keychain or keystore, as AIR's `EncryptedLocalStore`.
 - Files, text and the clipboard: clipboard formats for HTML, images and file lists, installed fonts with `Font.fromSystem()`, variable fonts, `StorageVolume`, `System.moveToTrash()`, and GIF decoding on native targets.
 - Platforms: the UIScene life cycle and privacy manifest that current iOS builds need, arm64 iOS simulators, Android adaptive icons and support for Gradle 9, HashLink/C on Apple silicon Macs, and libhxcpp's incremental collector.
-- Tools: `lime test html5` served by the tools themselves, with no bundled Node.js, `lime diagnose`, `-noupdate`, and `&&`, `!` and parentheses in project.xml conditions.
+- Tools: `lime test html5` served by the tools themselves, with no bundled Node.js, `lime diagnose`, `-noupdate`, `&&`, `!` and parentheses in project.xml conditions, and an experimental `zest` target, which runs a project as a script on a host that is already built.
 
 Deprecated:
 
@@ -182,6 +182,7 @@ All changes:
 - Added `AL.deleteAux()`, `AL.deleteEffect()` and `AL.deleteFilter()` to free the effect slots, effects and filters that `AL.createAux()`, `AL.createEffect()` and `AL.createFilter()` make.
 - Added `ALC.reopenDevice()` and `ALC.eventIsSupported()` for OpenAL Soft's reopen-device and system-event extensions.
 - Added window icons on Linux.
+- Added an experimental `zest` target for Windows and Linux, and for macOS when the library has a host for it. `lime test zest` compiles a Lime or OpenFL project to a cppia script, packs it with its assets into a `.zest` file and runs it on a host that is already built, from the new `zest` haxelib, or from `zest-openfl` for an OpenFL project, so it needs no C++ compiler. `lime build zest` makes the `.zest` file, for every platform the haxelib has a host for, and a folder with the application in it. A library's native code, and compiler arguments other than class paths and defines, can't go into a script, and the build names those it leaves out.
 - Added the `-noupdate` flag to `lime build` and `lime test` to skip the update step.
 - Added the `-arm64` flag to build HashLink/C applications for Apple Silicon on macOS, with binaries from `lime rebuild hl -arm64`. HashLink's JIT does not run on Apple Silicon yet. The HashLink runtime the haxelib carries for it needs macOS 15 or later, as do the Homebrew libraries it carries.
 - Added running Windows builds through Wine with `lime test` on other platforms.
@@ -248,7 +249,7 @@ All changes:
 - Changed native windows to let the garbage collector run while a buffer swap waits for the display, so a collection started on another thread no longer waits for the swap to finish.
 - Changed Windows file dialogs to open on a worker thread again, as on the other platforms, so the application keeps drawing while one is open, and a dialog over a borderless fullscreen window no longer stays hidden behind it.
 - Changed native OpenGL windows to ask for a 24-bit depth buffer, rather than at least 8 bits.
-- Changed an OpenGL window whose pixel format the driver refuses, as over Remote Desktop, to try again with a basic one, and an application whose first window still can't be made to show why in a message box and exit, rather than run on with nothing on screen.
+- Changed an OpenGL window whose pixel format the driver refuses, as over Remote Desktop, to try again with a basic one, and then without OpenGL, drawn in software, as with SDL's dummy driver. An application whose first window still can't be made shows why in a message box and exits, rather than run on with nothing on screen.
 - Changed setting `Window.frameRate` to the rate it already has to do nothing, and setting a new rate to keep the next frame's time rather than draw a frame at once.
 - Changed live resizing on Windows to draw each size the window takes, rather than stretch the last frame.
 - Changed native frame timing to use the performance counter in every profile, so a frame starts when it is due rather than on the next whole millisecond. `TimePrecision.MILLISECOND` keeps whole milliseconds.
@@ -329,6 +330,7 @@ All changes:
 - Fixed WAV files with an odd-sized chunk before their samples, or a format chunk longer than 16 bytes, failing to decode.
 - Fixed `System.getTimer()`, `Timer`, and `Timer.stamp()` stopping after 24.8 days of uptime.
 - Fixed `System.openFile()` and `System.openURL()` on Windows showing a console window for a moment. They open through the shell rather than `cmd`.
+- Fixed C++ applications on Linux starting only from their own folder. From another they stopped with "Could not load module lime", or ran on the _lime.ndll_ of the Lime that haxelib has.
 - Fixed the main loop freezing on Linux when the system clock changes.
 - Fixed SDL frame timing and event handling, and input and window pacing on Windows.
 - Fixed HTML5 frame pacing at 60 fps.
@@ -446,6 +448,7 @@ All changes:
 - Fixed the `Assets` getters giving null with no error when an asset exists but fails to load, such as an Ogg file the decoder can't read, or throwing an unclear cache error for a sound or image. They now report it with `Log.error`, as for a missing asset, and leave it out of the cache.
 - Fixed `Assets` loaders keeping an image, sound or font in `Assets.cache` that finished loading after its library was unloaded or replaced, so the next library of that name was given the old one's, or after the cache was disabled.
 - Fixed C++ builds with the build folder outside the project running hxcpp from the global haxelib repository, rather than the project's local repository.
+- Fixed `lime display` giving the build arguments of the last update after the project file had changed, so an IDE kept the old ones until the next build. It compared their date with that of the user's Lime config rather than the project file's.
 - Fixed `lime run` and `lime test` not accepting `--args` as they do `-args` and `--`, reading the arguments after it as a project path rather than passing them at launch.
 - Fixed the iOS App Store icon keeping its transparency and alpha channel, which App Store Connect rejects. It is now drawn over white and written without an alpha channel.
 - Fixed iOS builds failing to sign with a distribution provisioning profile, as the entitlements always set `get-task-allow` to true. The provisioning profile now sets it, as in projects Xcode makes, so development builds can still be debugged.

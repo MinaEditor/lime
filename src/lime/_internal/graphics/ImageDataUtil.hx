@@ -152,12 +152,7 @@ class ImageDataUtil
 
 	private static inline function lerpRGBA(v0:RGBA, v1:RGBA, x:Float):RGBA
 	{
-		return RGBA.create(
-			Math.floor(lerp(v0.r, v1.r, x)),
-			Math.floor(lerp(v0.g, v1.g, x)),
-			Math.floor(lerp(v0.b, v1.b, x)),
-			Math.floor(lerp(v0.a, v1.a, x))
-		);
+		return RGBA.create(Math.floor(lerp(v0.r, v1.r, x)), Math.floor(lerp(v0.g, v1.g, x)), Math.floor(lerp(v0.b, v1.b, x)), Math.floor(lerp(v0.a, v1.a, x)));
 	}
 
 	private static function lerp4f(v0:Vector4, v1:Vector4, x:Float):Vector4
